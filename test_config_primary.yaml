@@ -1,0 +1,83 @@
+# ================================================================
+# Default Configuration — HP ProBook 14" Full HD, half-screen window
+# ================================================================
+#
+# Monitor : HP ProBook 14" laptop screen
+# Resolution : 1920 x 1080 (Full HD)
+# Physical width : 30.99 cm
+# Half screen window : 960 x 1080 px, 15.50 cm wide
+# ================================================================
+
+# ── Monitor ───────────────────────────────────────────────────
+monitor:
+  monitor_index: 0            # 0 = primary (laptop screen)
+  resolution_x: 960           # half of 1920 → half-screen window
+  resolution_y: 1080
+  width_cm: 15.50             # half of 30.99 cm (physical)
+  viewing_distance_cm: 20.0   # adjust to your actual distance
+  fullscreen: false           # windowed — drag to position on screen
+  display_hz: 60
+  stimulus_hz: 10             # 6 display frames per stimulus tick
+
+# ── Gamma ─────────────────────────────────────────────────────
+display:
+  gamma: 1.0
+
+# ── Background ────────────────────────────────────────────────
+background:
+  luminance: 0.5
+
+# ── Run ───────────────────────────────────────────────────────
+run:
+  duration_s: 300             # 5 minutes; 0 = run until ESC
+
+# ── S2: Centre stripe ─────────────────────────────────────────
+s2:
+  width_deg: 2.0
+  contrast: 0.8
+  flicker_mode: sine          # "sine" or "square"
+  flicker_hz: 3.0             # must be <= stimulus_hz / 2 = 5.0 Hz
+  flicker_on_start: true
+  static_luminance: 0.5
+  edge_blur_deg: 1.0          # 0.0 = hard edge; e.g. 0.3 = soft edge
+
+# ── Flankers ──────────────────────────────────────────────────
+flankers:
+  symmetric: true
+  width_deg: 2.0
+  contrast: 0.9
+  polarity: bright            # "bright" = lighter; "dark" = darker than bg
+  inter_stripe_distance_deg: 3.0
+  edge_blur_deg: 1.0
+
+  s1:
+    width_deg: 2.0
+    contrast: 0.9
+    polarity: bright
+    distance_deg: 3.0
+  s3:
+    width_deg: 2.0
+    contrast: 0.9
+    polarity: bright
+    distance_deg: 3.0
+
+# ── Sweep (disabled) ──────────────────────────────────────────
+sweep:
+  enabled: true
+  start_deg: 3.0
+  end_deg: -1.0
+  period_s: 20.0
+  shape: cosine
+
+# ── Sync square ───────────────────────────────────────────────
+sync_square:
+  enabled: true              # set true to enable
+  size_px: 60
+  anchor: center_left          # top_left | top_center | top_right
+                              # bottom_left | bottom_center | bottom_right
+                              # center_left | center_right
+  margin_px: 10
+
+# ── Logging ───────────────────────────────────────────────────
+logging:
+  log_dir: logs

@@ -1,0 +1,82 @@
+# ================================================================
+# Visual Stimulus — Default Configuration
+# ================================================================
+
+# ── Monitor ───────────────────────────────────────────────────
+monitor:
+  monitor_index: 0            # 0=primary, 1=secondary (--list-monitors to check)
+  width_cm: 52.0
+  resolution_x: 1920
+  resolution_y: 1080
+  viewing_distance_cm: 57.0
+  fullscreen: false
+  display_hz: 60              # actual monitor refresh rate
+  stimulus_hz: 10             # stimulus update rate (must divide display_hz)
+                              # frames_per_tick = display_hz / stimulus_hz = 6
+                              # max flicker = stimulus_hz / 2 = 5 Hz (Nyquist)
+
+# ── Gamma ─────────────────────────────────────────────────────
+display:
+  gamma: 1.0
+
+# ── Background ────────────────────────────────────────────────
+background:
+  luminance: 0.5
+
+# ── Run duration ──────────────────────────────────────────────
+run:
+  duration_s: 300             # 0 = run until ESC
+
+# ── S2: Centre stripe ─────────────────────────────────────────
+s2:
+  width_deg: 2.0
+  contrast: 0.9
+  flicker_mode: sine          # "sine" or "square"
+  flicker_hz: 4.0             # must be ≤ stimulus_hz / 2
+  flicker_on_start: true
+  static_luminance: 0.5
+  edge_blur_deg: 0.0      # gradient width at each edge in degrees; 0.0 = hard edge       # luminance when flickering is OFF
+
+# ── Flankers ──────────────────────────────────────────────────
+flankers:
+  symmetric: true
+  width_deg: 2.0
+  contrast: 0.9
+  polarity: bright
+  inter_stripe_distance_deg: 3.0
+
+  s1:
+    width_deg: 2.0
+    contrast: 0.9
+    polarity: bright
+    distance_deg: 3.0
+  s3:
+    width_deg: 2.0
+    contrast: 0.9
+    polarity: bright
+    distance_deg: 3.0
+
+# ── Sweep (disabled by default) ───────────────────────────────
+sweep:
+  enabled: false
+  start_deg: 3.0              # starting d1 = d2 (degrees)
+  end_deg: -1.0               # ending d (negative = overlap)
+  period_s: 20.0              # seconds for one full in-out cycle
+  shape: cosine               # "cosine" (smooth) or "triangle" (linear)
+
+# ── Logging ───────────────────────────────────────────────────
+logging:
+  log_dir: logs
+
+# ── Sync square ────────────────────────────────────────────────
+# A coloured square drawn on the stimulus monitor for camera-based
+# frame timing verification.  Flickers with the same waveform and
+# frequency as S2, in phase.  Goes dark when S2 flickering is off.
+sync_square:
+  enabled: true
+  size_px: 60           # side length in pixels
+  anchor: top_center    # position anchor:
+                        #   top_left | top_center | top_right
+                        #   bottom_left | bottom_center | bottom_right
+                        #   center_left | center_right
+  margin_px: 10         # gap from nearest screen edges in pixels

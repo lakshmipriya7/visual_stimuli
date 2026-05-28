@@ -1,0 +1,54 @@
+# ── Virtual environment ───────────────────────────────────────
+bee_venv/
+venv/
+env/
+.venv/
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── Logs and data ─────────────────────────────────────────────
+# Keep the logs/ folder but ignore its contents
+logs/
+*.csv
+
+# ── Config overrides ──────────────────────────────────────────
+# Ignore personal/machine-specific configs but keep the defaults
+*_local.yaml
+*_personal.yaml
+
+# ── OS junk ───────────────────────────────────────────────────
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+
+# ── IDE / editor ──────────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ── Distribution / packaging ──────────────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ── Pytest / coverage ─────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
