@@ -1,0 +1,67 @@
+# ================================================================
+# experiment.yaml
+# Acceptance Angle Monitor — Experiment Configuration
+# ================================================================
+
+experiment:
+  name: "Acceptance Angle Monitor Experiment"
+  order: fixed
+  auto_advance: true
+  gap_s: 2.0
+
+monitor:
+  monitor_index: 0
+  resolution_x: 960
+  resolution_y: 1080
+  width_cm: 15.50
+  viewing_distance_cm: 57.0
+  fullscreen: false
+  display_hz: 60
+
+display:
+  gamma: 1.0
+
+calibration:
+  enabled: false
+  lut_file: calibration/monitor_lut.csv
+
+background:
+  luminance: 0.5
+
+# ── Steady state ──────────────────────────────────────────────
+# Flankers are invisible (same luminance as background).
+steady_state:
+  s2_flickering: false
+  s2_static_luminance: 0.6   # visible static S2
+  s2_min_luminance: 0.2
+  s2_max_luminance: 0.8
+  s2_width_deg: 2.0
+  s2_mode: sine
+  s2_hz: 3.0
+  flanker_width_deg: 2.0
+  flanker_distance_deg: 3.0
+
+# ── File watcher ──────────────────────────────────────────────
+watcher:
+  enabled: true
+  watch_dir: incoming
+  pattern: "cond_*.yaml"
+  watch_interval_s: 0.5
+  countdown_s: 5.0
+
+# ── Sync square ───────────────────────────────────────────────
+sync_square:
+  enabled: true
+  size_px: 30
+  anchor: bottom_left
+  margin_px: 0
+  color: [255, 255, 255]
+  mode: square_wave          # square_wave | pulse
+
+# ── Logging ───────────────────────────────────────────────────
+logging:
+  log_dir: logs
+  log_every_n_frames: 6
+
+# ── Conditions (optional fixed list) ─────────────────────────
+conditions: []

@@ -1,0 +1,70 @@
+# ================================================================
+# Condition: 6 Hz flicker | trial 2
+# frames_per_cycle = round(60 / 6) = 10
+# ================================================================
+
+monitor:
+  monitor_index: 0
+  resolution_x: 960
+  resolution_y: 1080
+  width_cm: 15.50
+  viewing_distance_cm: 57.0
+  fullscreen: false
+  display_hz: 60
+
+display:
+  gamma: 1.0
+
+calibration:
+  enabled: false
+  lut_file: calibration/monitor_lut.csv
+
+background:
+  luminance: 0.5
+
+run:
+  duration_s: 30
+
+s2:
+  width_deg: 2.0
+  min_luminance: 0.2       # minimum S2 luminance [0,1]
+  max_luminance: 0.8       # maximum S2 luminance [0,1]
+  flicker_mode: sine       # sine | square
+  flicker_hz: 6.0      # frames_per_cycle = round(display_hz / flicker_hz)
+  flicker_on_start: true
+  static_luminance: 0.5    # S2 luminance when flicker is OFF
+  edge_blur_deg: 0.0
+
+flankers:
+  symmetric: true
+  luminance: 0.7           # single value for both S1 and S3
+  width_deg: 2.0
+  inter_stripe_distance_deg: 3.0
+  edge_blur_deg: 0.0
+  s1:
+    luminance: 0.7         # used when symmetric: false
+    width_deg: 2.0
+    distance_deg: 3.0
+  s3:
+    luminance: 0.7
+    width_deg: 2.0
+    distance_deg: 3.0
+
+sweep:
+  enabled: false
+  start_deg: 3.0
+  end_deg: -1.0
+  period_s: 20.0
+  shape: cosine
+
+sync_square:
+  enabled: true
+  size_px: 30
+  anchor: bottom_left
+  margin_px: 0
+  color: [255, 255, 255]
+  mode: square_wave
+
+logging:
+  log_dir: logs
+  log_every_n_frames: 6

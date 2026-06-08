@@ -1,0 +1,31 @@
+# ================================================================
+# monitor_config.yaml
+# Acceptance Angle Monitor — Hardware Configuration
+# ================================================================
+
+monitor:
+  monitor_index: 0
+  resolution_x: 960
+  resolution_y: 1080
+  width_cm: 15.50
+  viewing_distance_cm: 57.0
+  fullscreen: false
+  display_hz: 60
+
+display:
+  gamma: 1.0
+
+# ── LUT calibration ───────────────────────────────────────────
+# Set enabled: true and provide path to CSV once calibrated.
+# CSV format: two columns (input, output) both in [0.0, 1.0]
+# Use generate_monitor_lut.m to create an initial LUT file.
+calibration:
+  enabled: false
+  lut_file: calibration/monitor_lut.csv
+
+background:
+  luminance: 0.5
+
+logging:
+  log_dir: logs
+  log_every_n_frames: 6     # log one row every N display frames
